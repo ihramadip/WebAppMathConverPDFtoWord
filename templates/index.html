@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math PDF to Word Converter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/font-awesome.min.css">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#"><i class="fas fa-square-root-variable me-2"></i>MathConverter</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <span class="nav-link text-white">Halo, {{ current_user.username }}</span>
+                </li>
+                {% if current_user.is_admin %}
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="{{ url_for('admin_dashboard') }}"><i class="fas fa-user-shield me-1"></i>Admin</a>
+                </li>
+                {% endif %}
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt me-1"></i>Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow border-0 mb-4">
+                <div class="card-body p-5 text-center">
+                    <h2 class="fw-bold mb-3">Konversi PDF Matematika ke Word</h2>
+                    <p class="text-muted mb-4">Unggah file PDF berisi rumus matematika, dan kami akan mengubahnya menjadi persamaan Word (OMML) yang dapat diedit.</p>
+                    
+                    <div id="upload-container" class="border-dashed rounded-3 p-5 bg-white mb-4">
+                        <i class="fas fa-file-pdf fa-4x text-danger mb-3"></i>
+                        <h5>Pilih file PDF atau tarik ke sini</h5>
+                        <p class="small text-muted">Maksimal 1 halaman (versi dasar)</p>
+                        <input type="file" id="pdf-file" class="d-none" accept=".pdf">
+                        <button class="btn btn-outline-primary mt-2" onclick="document.getElementById('pdf-file').click()">
+                            Pilih File
+                        </button>
+                    </div>
+
+                    <div id="status-container" class="d-none mb-4">
+                        <div class="spinner-border text-primary mb-2" role="status"></div>
+                        <p id="status-text">Sedang memproses... Harap tunggu (ini mungkin memakan waktu beberapa saat).</p>
+                    </div>
+
+                    <div id="result-container" class="d-none animate__animated animate__fadeIn">
+                        <div class="alert alert-success d-flex align-items-center justify-content-between p-4">
+                            <div class="text-start">
+                                <h5 class="alert-heading fw-bold mb-1"><i class="fas fa-check-circle me-2"></i>Berhasil Dikonversi!</h5>
+                                <p class="mb-0">File Word Anda sudah siap diunduh.</p>
+                            </div>
+                            <a id="download-link" href="#" class="btn btn-success btn-lg shadow-sm">
+                                <i class="fas fa-download me-2"></i>Unduh .docx
+                            </a>
+                        </div>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-dark text-white text-start">
+                                <small>LaTeX yang Terdeteksi:</small>
+                            </div>
+                            <div class="card-body bg-light text-start">
+                                <code id="latex-result" class="text-dark"></code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-info shadow-sm">
+                <h6 class="fw-bold"><i class="fas fa-info-circle me-2"></i>Kenapa Menggunakan MathConverter?</h6>
+                <ul class="mb-0 small">
+                    <li>Persamaan yang dihasilkan adalah <strong>Word Equation Asli</strong> (OMML), bukan gambar.</li>
+                    <li>Persamaan dapat diklik dan diedit langsung di Microsoft Word.</li>
+                    <li>Menggunakan teknologi <strong>OCR Pix2Tex</strong> untuk akurasi tinggi.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='converter.js') }}"></script>
+</body>
+</html>
